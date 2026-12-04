@@ -18,18 +18,18 @@ class LayerThumbnail extends StatelessWidget {
 
   (double scale, Alignment alignment) _framingFor(LayerType layer) {
     return switch (layer) {
-      LayerType.faceShape => (4.2, const Alignment(0, -0.64)),
-      LayerType.eyes => (6.0, const Alignment(0, -0.65)),
-      LayerType.eyebrows => (6.0, const Alignment(0, -0.69)),
-      LayerType.nose => (7.0, const Alignment(0, -0.60)),
-      LayerType.lips => (7.0, const Alignment(0, -0.54)),
-      LayerType.makeup => (5.2, const Alignment(0, -0.63)),
-      LayerType.hairFront || LayerType.hairBack => (2.6, const Alignment(0, -0.58)),
-      LayerType.top => (3.0, const Alignment(0, -0.28)),
-      LayerType.bottom => (2.4, const Alignment(0, 0.16)),
-      LayerType.dress => (1.55, const Alignment(0, 0.18)),
-      LayerType.shoes => (5.4, const Alignment(0, 0.82)),
-      LayerType.accessory => (4.5, const Alignment(0, -0.45)),
+      LayerType.faceShape => (4.5, const Alignment(0, -0.72)),
+      LayerType.eyes => (7.5, const Alignment(0, -0.71)),
+      LayerType.eyebrows => (7.5, const Alignment(0, -0.74)),
+      LayerType.nose => (8.5, const Alignment(0, -0.68)),
+      LayerType.lips => (8.5, const Alignment(0, -0.64)),
+      LayerType.makeup => (6.0, const Alignment(0, -0.70)),
+      LayerType.hairFront || LayerType.hairBack => (2.5, const Alignment(0, -0.58)),
+      LayerType.top => (3.0, const Alignment(0, -0.40)),
+      LayerType.bottom => (2.1, const Alignment(0, 0.14)),
+      LayerType.dress => (1.55, const Alignment(0, 0.16)),
+      LayerType.shoes => (5.2, const Alignment(0, 0.88)),
+      LayerType.accessory => (5.8, const Alignment(0, -0.55)),
       _ => (1.0, Alignment.center),
     };
   }

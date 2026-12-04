@@ -218,6 +218,38 @@ def extract_soft_diff(
     return out
 
 
+def remove_small_islands(rgba: Image.Image, min_area: int = 180) -> Image.Image:
+    """Removes tiny stray disconnected outline flecks while keeping real garment/hair shapes."""
+    px = rgba.load()
+    visited = bytearray(W * H)
+    out = rgba.copy()
+    opx = out.load()
+
+    for y in range(H):
+        row = y * W
+        for x in range(W):
+            idx = row + x
+            if visited[idx] or px[x, y][3] < 25:
+                continue
+            # BFS component
+            comp = []
+            q = deque([(x, y)])
+            visited[idx] = 1
+            while q:
+                cx, cy = q.popleft()
+                comp.append((cx, cy))
+                for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                    if 0 <= nx < W and 0 <= ny < H:
+                        nidx = ny * W + nx
+                        if not visited[nidx] and px[nx, ny][3] >= 25:
+                            visited[nidx] = 1
+                            q.append((nx, ny))
+            if len(comp) < min_area:
+                for cx, cy in comp:
+                    opx[cx, cy] = (0, 0, 0, 0)
+    return out
+
+
 def extract_underwear_layer(body_rgba: Image.Image) -> Image.Image:
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     bp = body_rgba.load()
@@ -228,7 +260,8 @@ def extract_underwear_layer(body_rgba: Image.Image) -> Image.Image:
             if a < 100:
                 continue
             if (r - b) >= 6 and r > 150:
-                op[x, y] = (r, g, b, a)
+                lum = int(0.299 * r + 0.587 * g + 0.114 * b)
+                op[x, y] = (lum, lum, lum, a)
     return out
 
 
@@ -261,12 +294,19 @@ def main():
     gown_rgba = keyed["gown"]
     blouse_rgba = keyed["blouse"]
 
-    # 1. Body + Underwear
+    # 1. Body + Underwear + Face Shape (head region extracted in pure grayscale)
     body_gray = to_neutral_grayscale(body_rgba)
     underwear = extract_underwear_layer(body_rgba)
+    face_shape = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fsp = face_shape.load()
+    bgp = body_gray.load()
+    for y in range(160, 424):
+        for x in range(405, 619):
+            if bgp[x, y][3] > 0:
+                fsp[x, y] = bgp[x, y]
     save_layer(body_gray, "body")
     save_layer(underwear, "underwear")
-    save_layer(Image.new("RGBA", (W, H), (0, 0, 0, 0)), "face_shape")
+    save_layer(face_shape, "face_shape")
 
     # 2. Surgical facial feature bands (tightly bounded to avoid nose/chin bleed!)
     # Inspecting body_base_with_face_v2 normalized to 1024x2048:
@@ -308,21 +348,33 @@ def main():
         for x in range(W):
             if bp[x, y][3] < 40 and hbp[x, y][3] > 200:
                 hfp[x, y] = (0, 0, 0, 0)
-    save_layer(hair_back, "hair_back")
-    save_layer(hair_front, "hair_front")
+    save_layer(remove_small_islands(hair_back, 160), "hair_back")
+    save_layer(remove_small_islands(hair_front, 260), "hair_front")
 
     # 4. Solid Couture Gown + Pearl Necklace + Solid Mary-Jane Shoes
     accessory = extract_soft_diff(gown_rgba, body_rgba, 415, 535, 420, 604, 22, 46)
-    dress = extract_solid_garment(gown_rgba, body_rgba, 540, 1735, 0, W, diff_thresh=26, fill_holes=True)
-    shoes = extract_solid_garment(gown_rgba, body_rgba, 1735, 2020, 0, W, diff_thresh=26, fill_holes=True)
+    dress = remove_small_islands(
+        extract_solid_garment(gown_rgba, body_rgba, 540, 1735, 0, W, diff_thresh=26, fill_holes=True),
+        300,
+    )
+    shoes = remove_small_islands(
+        extract_solid_garment(gown_rgba, body_rgba, 1735, 2020, 0, W, diff_thresh=26, fill_holes=True),
+        120,
+    )
     save_layer(accessory, "accessory")
     save_layer(dress, "dress")
     save_layer(shoes, "shoes")
 
     # 5. Solid Parisian Blouse (top) + Solid Pleated Midi Skirt (bottom)
     y_waist = 788
-    top = extract_solid_garment(blouse_rgba, body_rgba, 400, y_waist, 0, W, diff_thresh=26, fill_holes=True)
-    bottom = extract_solid_garment(blouse_rgba, body_rgba, y_waist - 3, 1700, 0, W, diff_thresh=26, fill_holes=True)
+    top = remove_small_islands(
+        extract_solid_garment(blouse_rgba, body_rgba, 400, y_waist, 0, W, diff_thresh=26, fill_holes=True),
+        300,
+    )
+    bottom = remove_small_islands(
+        extract_solid_garment(blouse_rgba, body_rgba, y_waist - 3, 1700, 0, W, diff_thresh=26, fill_holes=True),
+        300,
+    )
     save_layer(top, "top")
     save_layer(bottom, "bottom")
 

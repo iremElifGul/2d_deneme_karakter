@@ -1,0 +1,163 @@
+[
+  {
+    "id": "body_base",
+    "name": "Temel Silüet",
+    "category": "body",
+    "assetPath": "assets/character/body.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["minimal"]
+  },
+  {
+    "id": "underwear_base",
+    "name": "Atölye İç Giyim",
+    "category": "underwear",
+    "assetPath": "assets/character/underwear.webp",
+    "tintable": false,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["minimal"]
+  },
+  {
+    "id": "face_base",
+    "name": "Oval Yüz",
+    "category": "faceShape",
+    "assetPath": "assets/character/face_shape.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["classic"]
+  },
+  {
+    "id": "eyes_base",
+    "name": "Badem Gözler",
+    "category": "eyes",
+    "assetPath": "assets/character/eyes.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["romantic"],
+    "defaultColorHex": "#5E7B68"
+  },
+  {
+    "id": "eyebrows_base",
+    "name": "Kavisli Kaşlar",
+    "category": "eyebrows",
+    "assetPath": "assets/character/eyebrows.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["classic"],
+    "defaultColorHex": "#3D2B24"
+  },
+  {
+    "id": "nose_base",
+    "name": "Zarif Burun",
+    "category": "nose",
+    "assetPath": "assets/character/nose.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["minimal"]
+  },
+  {
+    "id": "lips_base",
+    "name": "Dolgun Dudak",
+    "category": "lips",
+    "assetPath": "assets/character/lips.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["romantic"],
+    "defaultColorHex": "#B85C68"
+  },
+  {
+    "id": "makeup_base",
+    "name": "Kadife Allık & Far",
+    "category": "makeup",
+    "assetPath": "assets/character/makeup.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["romantic", "bold"],
+    "defaultColorHex": "#C86B78"
+  },
+  {
+    "id": "hair_back_base",
+    "name": "Dalgalı Saç (Arka)",
+    "category": "hairBack",
+    "assetPath": "assets/character/hair_back.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["romantic"],
+    "defaultColorHex": "#3A2520"
+  },
+  {
+    "id": "hair_base",
+    "name": "Dalgalı Saç",
+    "category": "hairFront",
+    "assetPath": "assets/character/hair_front.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["romantic", "classic"],
+    "defaultColorHex": "#3A2520"
+  },
+  {
+    "id": "top_base",
+    "name": "Atölye Bluzu",
+    "category": "top",
+    "assetPath": "assets/character/top.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["classic", "minimal"],
+    "defaultColorHex": "#F3E8D8"
+  },
+  {
+    "id": "bottom_base",
+    "name": "Pileli Midi Etek",
+    "category": "bottom",
+    "assetPath": "assets/character/bottom.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["classic", "edgy"],
+    "defaultColorHex": "#5A2130"
+  },
+  {
+    "id": "dress_base",
+    "name": "Couture Elbise",
+    "category": "dress",
+    "assetPath": "assets/character/dress.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["romantic", "classic", "bold"],
+    "defaultColorHex": "#F8F2E7"
+  },
+  {
+    "id": "shoes_base",
+    "name": "Bantlı Topuklu",
+    "category": "shoes",
+    "assetPath": "assets/character/shoes.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 0,
+    "tags": ["classic", "minimal"],
+    "defaultColorHex": "#3B282A"
+  },
+  {
+    "id": "accessory_base",
+    "name": "İnci Kolye & Toka",
+    "category": "accessory",
+    "assetPath": "assets/character/accessory.webp",
+    "tintable": true,
+    "isPremium": false,
+    "price": 15,
+    "tags": ["romantic", "classic"],
+    "defaultColorHex": "#F2E2B8"
+  }
+]

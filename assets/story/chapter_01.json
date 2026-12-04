@@ -1,0 +1,326 @@
+{
+  "id": "chapter_01",
+  "number": 1,
+  "title": "Kaçak Gelin",
+  "subtitle": "Atölye 13 ve İlk Ayna Dikişi",
+  "synopsis": "Liman Kenti'ne geliş, büyükannenin sihirli boy aynasını keşif, Maison Vey'in soğuk varisi Aras ile karşılaşma ve düğününden kaçan Selin'in kaderini değiştirecek ilk tasarım.",
+  "coverBackground": "assets/backgrounds/liman_kenti.webp",
+  "keyCost": 1,
+  "isAvailable": true,
+  "startNodeId": "n01_arrival",
+  "nodes": [
+    {
+      "id": "n01_arrival",
+      "type": "dialogue",
+      "background": "assets/backgrounds/liman_kenti.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "",
+      "speaker": "narrator",
+      "text": "Tuzlu deniz rüzgârı Liman Kenti'nin taş sokaklarını süpürüyor. Elinde büyükannenin bıraktığı pirinç anahtar: üzerinde yalnızca 'Atölye 13' yazıyor.",
+      "expression": "neutral",
+      "next": "n02_atelier_enter"
+    },
+    {
+      "id": "n02_atelier_enter",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "",
+      "speaker": "player",
+      "text": "İpek topları, eski makaslar ve odanın tam ortasında duran o devasa boy aynası... Büyükanne, gerçekten nereye kayboldun?",
+      "expression": "surprised",
+      "next": "n03_aras_enters"
+    },
+    {
+      "id": "n03_aras_enters",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "aras",
+      "speaker": "aras",
+      "text": "Kapı açıktı. Demek Atölye 13'ün yeni sahibi sensin, {playerName}. Ben Aras Vey. Maison Vey adına bu dükkân için adil bir satın alma teklifi getirdim.",
+      "expression": "neutral",
+      "next": "n04_aras_choice"
+    },
+    {
+      "id": "n04_aras_choice",
+      "type": "choice",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "aras",
+      "speaker": "player",
+      "text": "Aras'ın soğuk teklifine nasıl karşılık vereceksin?",
+      "options": [
+        {
+          "id": "c_brave",
+          "text": "Burası satılık değil Aras. Büyükannemin mirasını kimseye teslim etmeyeceğim.",
+          "next": "n05_aras_reply",
+          "effects": {
+            "traits": { "brave": 2 },
+            "affection": { "aras": 4 },
+            "reputation": 3
+          }
+        },
+        {
+          "id": "c_elegant",
+          "text": "Nazik teklifiniz için teşekkürler, ancak Atölye 13'ün gerçek değerini henüz ölçemediniz.",
+          "next": "n05_aras_reply",
+          "effects": {
+            "traits": { "elegant": 2 },
+            "affection": { "aras": 6 },
+            "reputation": 5
+          }
+        },
+        {
+          "id": "c_rebel",
+          "text": "Maison Vey'in kopya tasarımlarına bir de benim atölyemi mi eklemek istiyorsun?",
+          "next": "n05_aras_reply",
+          "effects": {
+            "traits": { "rebel": 2 },
+            "affection": { "aras": 2 },
+            "reputation": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "n05_aras_reply",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "aras",
+      "speaker": "aras",
+      "text": "İlginç... Büyükannen de tam böyle konuşurdu. Fikrini değiştirirsen nerede olduğumu biliyorsun. Ama o boy aynasına fazla yaklaşma.",
+      "expression": "flirty",
+      "next": "n06_selin_arrives"
+    },
+    {
+      "id": "n06_selin_arrives",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "selin",
+      "text": "Lütfen kapıyı kapatın! İki saat sonra düğünüm var ama... o elbise bana ait değil, o hayat bana ait değil. Bana kendimi güçlü ve romantik hissettirecek bir tasarım lazım!",
+      "expression": "sad",
+      "next": "n07_client_styling"
+    },
+    {
+      "id": "n07_client_styling",
+      "type": "clientStyling",
+      "clientId": "selin",
+      "brief": "Selin için romantik ve klasik ama özgüvenli bir düğün görünümü hazırla! (İpucu: Elbise, aksesuar ve Fildişi / Pudra Gül / Antik Altın tonları yüksek uyum verir.)",
+      "targetTags": ["romantic", "classic"],
+      "branches": [
+        {
+          "minScore": 60,
+          "next": "n08_styling_great",
+          "effects": {
+            "reputation": 10,
+            "fabrics": 10,
+            "flags": { "selin_perfect_dress": true }
+          }
+        },
+        {
+          "minScore": 0,
+          "next": "n08_styling_ok",
+          "effects": {
+            "reputation": 4,
+            "fabrics": 5,
+            "flags": { "selin_perfect_dress": false }
+          }
+        }
+      ]
+    },
+    {
+      "id": "n08_styling_great",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "selin",
+      "text": "Aman Tanrım... Aynaya baktığımda ilk kez başkasının değil, kendi hayalimi görüyorum! Dur... Ayna neden parlıyor?!",
+      "expression": "happy",
+      "next": "n09_mirror_transition"
+    },
+    {
+      "id": "n08_styling_ok",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "selin",
+      "text": "Alışılmışın dışında ama yine de bana cesaret verdi. Bekle... Kıyafeti boy aynasına tuttuğun an cam dalgalanmaya başladı!",
+      "expression": "surprised",
+      "next": "n09_mirror_transition"
+    },
+    {
+      "id": "n09_mirror_transition",
+      "type": "mirrorTransition",
+      "background": "assets/backgrounds/ayna_gecis.webp",
+      "targetBackground": "assets/backgrounds/dugun_salonu.webp",
+      "transitionTitle": "Ayna Geçidi Açılıyor",
+      "transitionSubtitle": "Selin'in dönüm anı: Altın Düğün Salonu",
+      "next": "n10_wedding_scene"
+    },
+    {
+      "id": "n10_wedding_scene",
+      "type": "dialogue",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "narrator",
+      "text": "Gözlerini açtığında avizelerle aydınlanan devasa bir düğün salonundasın. Nikâh memuru sorusunu sordu; yüzlerce davetli nefesini tuttu. Selin panikle sana bakıyor!",
+      "expression": "surprised",
+      "next": "n11_timed_choice"
+    },
+    {
+      "id": "n11_timed_choice",
+      "type": "timedChoice",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "player",
+      "text": "Saniyeler içinde Selin'e bir işaret vermelisin!",
+      "durationSeconds": 10,
+      "timeoutNext": "n12_timed_hesitate",
+      "options": [
+        {
+          "id": "tc_speak",
+          "text": "Öne çık ve Selin'in elini tut: 'Kendi kararını söyle!'",
+          "next": "n12_timed_bold",
+          "effects": {
+            "traits": { "brave": 2 },
+            "reputation": 6
+          }
+        },
+        {
+          "id": "tc_whisper",
+          "text": "Aynadan gelen ışıltıyı odaklayıp ona sessizce cesaret fısılda.",
+          "next": "n12_timed_bold",
+          "effects": {
+            "traits": { "elegant": 2 },
+            "reputation": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "n12_timed_bold",
+      "type": "dialogue",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "selin",
+      "text": "Hayır! Bu imzayı atmayacağım. Kendi mimarlık ofisimi kurmak ve kendi yoluma gitmek istiyorum!",
+      "expression": "happy",
+      "next": "n13_wedding_special_choice"
+    },
+    {
+      "id": "n12_timed_hesitate",
+      "type": "dialogue",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "selin",
+      "text": "Tereddüt ettim ama elbisemin dikişlerindeki o sıcaklığı hissediyorum... Hayır, bu evliliği kabul etmiyorum!",
+      "expression": "surprised",
+      "next": "n13_wedding_special_choice"
+    },
+    {
+      "id": "n13_wedding_special_choice",
+      "type": "choice",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "aras",
+      "speaker": "narrator",
+      "text": "Salondaki kargaşanın ortasında davetliler arasında Aras Vey'i fark ediyorsun! Ailesiyle bu düğünün sponsoru olmuş gibi görünüyor.",
+      "options": [
+        {
+          "id": "opt_trait_locked",
+          "text": "[Zarif Yanıt] Salonu zarafetle sakinleştir ve Selin'in çıkışını bir moda manifestosuna dönüştür.",
+          "requires": {
+            "traits": { "elegant": 3 }
+          },
+          "next": "n14_after_special",
+          "effects": {
+            "reputation": 12,
+            "affection": { "aras": 8 },
+            "clientOutcome": { "selin": "Özgür Mimar & Atölye Elçisi" }
+          }
+        },
+        {
+          "id": "opt_premium",
+          "text": "Aras'ın gözlerinin içine bakıp Selin'e gizli kaçış kapısını aç ve ona büyükannenin eski davetiyesini sor.",
+          "isPremium": true,
+          "gemCost": 15,
+          "next": "n14_premium_scene",
+          "effects": {
+            "reputation": 15,
+            "affection": { "aras": 15 },
+            "flags": { "aras_secret_hint": true },
+            "clientOutcome": { "selin": "Cesur Kaçış & Gizli Müttefik" }
+          }
+        },
+        {
+          "id": "opt_standard",
+          "text": "Selin'i yan kapıdan güvenle çıkar ve Atölye 13'e geri dön.",
+          "next": "n14_after_special",
+          "effects": {
+            "reputation": 5,
+            "clientOutcome": { "selin": "Yeni Bir Başlangıç" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "n14_premium_scene",
+      "type": "dialogue",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "aras",
+      "speaker": "aras",
+      "text": "Büyükannenin aynası hâlâ çalışıyor demek... {playerName}, dinle: Maison Vey sadece dükkânı değil, o aynanın sırrını istiyor. Ama ben... onların tarafında değilim.",
+      "expression": "flirty",
+      "next": "n15_return_atelier"
+    },
+    {
+      "id": "n14_after_special",
+      "type": "dialogue",
+      "background": "assets/backgrounds/dugun_salonu.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "selin",
+      "speaker": "selin",
+      "text": "Bana hayatımı geri verdin {playerName}! Ne zaman ihtiyacın olursa Atölye 13'ün yanındayım.",
+      "expression": "happy",
+      "next": "n15_return_atelier"
+    },
+    {
+      "id": "n15_return_atelier",
+      "type": "dialogue",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "leftSpeaker": "player",
+      "rightSpeaker": "",
+      "speaker": "narrator",
+      "text": "Ayna soğuyup durulduğunda çerçevesinin altından sararmış bir kumaş etiketi yere düşüyor. Üzerinde gümüş iplikle işlenmiş iki mühür var: 'M.V. & 13 — Ayna İki Yönlüdür.'",
+      "expression": "surprised",
+      "next": "n16_end"
+    },
+    {
+      "id": "n16_end",
+      "type": "end",
+      "background": "assets/backgrounds/atolye_13.webp",
+      "endingTitle": "Bölüm 1 Tamamlandı: Kaçak Gelin",
+      "endingSummary": "Selin kendi kaderini seçti ve Atölye 13'ün adı Liman Kenti'nde fısıldanmaya başladı. Aynadan düşen gümüş etiket, büyükannenin kayboluşuyla Maison Vey arasında gizli bir bağ olduğunu gösteriyor.",
+      "effects": {
+        "fabrics": 15,
+        "reputation": 10,
+        "clue": {
+          "id": "clue_01_mv13",
+          "title": "Gümüş Etiket: M.V. & 13",
+          "description": "Boy aynasının çerçevesinden düşen etikette 'M.V. & 13 — Ayna İki Yönlüdür' yazıyor. Büyükannen ve Maison Vey eskiden ortak mıydı?"
+        }
+      }
+    }
+  ]
+}

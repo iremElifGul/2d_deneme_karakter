@@ -1,0 +1,90 @@
+[
+  {
+    "id": "aras",
+    "name": "Aras Vey",
+    "roleTitle": "Maison Vey'in Varisi",
+    "bio": "Keskin bakışlı, mesafeli ama gizlice büyükannenin eski çizimlerine hayran olan rakip moda evinin varisi.",
+    "skinColor": "#E3BEA4",
+    "expression": "neutral",
+    "selections": {
+      "body": { "itemId": "body_base" },
+      "underwear": { "itemId": "underwear_base" },
+      "faceShape": { "itemId": "face_base" },
+      "eyes": { "itemId": "eyes_base", "color": "#4F6B7A" },
+      "eyebrows": { "itemId": "eyebrows_base", "color": "#231E22" },
+      "nose": { "itemId": "nose_base" },
+      "lips": { "itemId": "lips_base", "color": "#A86C66" },
+      "hairFront": { "itemId": "hair_base", "color": "#211E24" },
+      "top": { "itemId": "top_base", "color": "#202A40" },
+      "bottom": { "itemId": "bottom_base", "color": "#161B29" },
+      "shoes": { "itemId": "shoes_base", "color": "#1A181C" }
+    }
+  },
+  {
+    "id": "deniz",
+    "name": "Deniz",
+    "roleTitle": "Liman Kafesi Müzisyeni",
+    "bio": "Atölye 13'ün tam karşısındaki kafede akşamları gitar çalan, Liman Kenti'nin tüm dedikodularını bilen sıcak kalpli müzisyen.",
+    "skinColor": "#D8A887",
+    "expression": "happy",
+    "selections": {
+      "body": { "itemId": "body_base" },
+      "underwear": { "itemId": "underwear_base" },
+      "faceShape": { "itemId": "face_base" },
+      "eyes": { "itemId": "eyes_base", "color": "#6E4D36" },
+      "eyebrows": { "itemId": "eyebrows_base", "color": "#4C3323" },
+      "nose": { "itemId": "nose_base" },
+      "lips": { "itemId": "lips_base", "color": "#B36A63" },
+      "hairBack": { "itemId": "hair_back_base", "color": "#5C3A26" },
+      "hairFront": { "itemId": "hair_base", "color": "#5C3A26" },
+      "top": { "itemId": "top_base", "color": "#D4A86A" },
+      "bottom": { "itemId": "bottom_base", "color": "#3C5568" },
+      "shoes": { "itemId": "shoes_base", "color": "#523528" }
+    }
+  },
+  {
+    "id": "lale",
+    "name": "Lale",
+    "roleTitle": "Gizemli Fotoğrafçı",
+    "bio": "Büyükannenin kaybolduğu gece Atölye 13'ün önünden geçen son kişi. Eski analog kamerası hep boynunda.",
+    "skinColor": "#EFE0D3",
+    "expression": "flirty",
+    "selections": {
+      "body": { "itemId": "body_base" },
+      "underwear": { "itemId": "underwear_base" },
+      "faceShape": { "itemId": "face_base" },
+      "eyes": { "itemId": "eyes_base", "color": "#4A7C59" },
+      "eyebrows": { "itemId": "eyebrows_base", "color": "#7D3028" },
+      "nose": { "itemId": "nose_base" },
+      "lips": { "itemId": "lips_base", "color": "#9B293C" },
+      "makeup": { "itemId": "makeup_base", "color": "#B85C68" },
+      "hairBack": { "itemId": "hair_back_base", "color": "#8E342A" },
+      "hairFront": { "itemId": "hair_base", "color": "#8E342A" },
+      "dress": { "itemId": "dress_base", "color": "#2E5448" },
+      "shoes": { "itemId": "shoes_base", "color": "#2D2224" },
+      "accessory": { "itemId": "accessory_base", "color": "#DFC07C" }
+    }
+  },
+  {
+    "id": "selin",
+    "name": "Selin",
+    "roleTitle": "Kaçak Gelin (Müşteri #1)",
+    "bio": "Ailesinin baskısıyla istemediği bir evliliğe sürüklenen genç mimar. Düğün gününde kendi sesini bulmak için Atölye 13'e sığındı.",
+    "skinColor": "#ECD0BC",
+    "expression": "sad",
+    "selections": {
+      "body": { "itemId": "body_base" },
+      "underwear": { "itemId": "underwear_base" },
+      "faceShape": { "itemId": "face_base" },
+      "eyes": { "itemId": "eyes_base", "color": "#5D4538" },
+      "eyebrows": { "itemId": "eyebrows_base", "color": "#3C271E" },
+      "nose": { "itemId": "nose_base" },
+      "lips": { "itemId": "lips_base", "color": "#C97A82" },
+      "hairBack": { "itemId": "hair_back_base", "color": "#3B261E" },
+      "hairFront": { "itemId": "hair_base", "color": "#3B261E" },
+      "top": { "itemId": "top_base", "color": "#EAE0D2" },
+      "bottom": { "itemId": "bottom_base", "color": "#C9B8A3" },
+      "shoes": { "itemId": "shoes_base", "color": "#B8A592" }
+    }
+  }
+]
